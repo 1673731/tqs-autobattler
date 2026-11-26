@@ -21,10 +21,10 @@ public class Unit {
 
   private final String name;
   private final int cost;
-  private final int maxHealth;
-  private final int attack;
+  private int maxHealth;
+  private int attack;
   private final Trait trait;
-  private final int stars;
+  private int stars;
   private int health;
 
   /**
@@ -104,6 +104,16 @@ public class Unit {
    */
   public boolean isAlive() {
     return health > 0;
+  }
+
+  /**
+   * Puja la unitat d'estrella: duplica la vida maxima i l'atac i recupera tota la vida.
+   */
+  public void upgrade() {
+    stars++;
+    maxHealth *= 2;
+    attack *= 2;
+    health = maxHealth;
   }
 
   public String getName() {
