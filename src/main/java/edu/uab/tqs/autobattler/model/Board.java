@@ -72,10 +72,13 @@ public class Board {
    * @param row fila
    * @param col columna
    * @return la unitat que hi havia
+   * @throws IllegalArgumentException si la posicio no es valida
    */
   public Unit remove(int row, int col) {
+    checkPosition(row, col);
     Unit unit= cells[row][col];
     cells[row][col] = null;
+    assert cells[row][col] == null;
     return unit;
   }
   /**
