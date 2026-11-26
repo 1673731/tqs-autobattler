@@ -20,14 +20,14 @@ public class Board {
   }
 
   /**
-   * Indica si una posicio es dins del tauler.
+   * Indica si una posicio es dins del tauler: fila en [0, ROWS) i columna en [0, COLS).
    *
    * @param row fila
    * @param col columna
    * @return true si la posicio es valida
    */
   public boolean isValidPosition(int row, int col) {
-    return row >= 0 && col >= 0;
+    return row >= 0 && row < ROWS && col >= 0 && col < COLS;
   }
 
   /**
