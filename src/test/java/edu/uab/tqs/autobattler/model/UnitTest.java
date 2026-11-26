@@ -179,4 +179,34 @@ class UnitTest {
     assertEquals(200, unit.getHealth());
     assertEquals(40, unit.getAttack());
   }
+
+  /**
+   * Caixa negra - valor limit superior valid: de 2 a 3 estrelles (maxim).
+   * A mes, la unitat ferida recupera tota la vida en pujar d'estrella.
+   */
+  @Test
+  void upgradeToMaxStarsAndRestoresHealth() {
+    Unit unit = new Unit("Cavaller", 3, 100, 20, Trait.GUERRER);
+    unit.upgrade();
+    unit.takeDamage(50);
+    unit.upgrade();
+    assertEquals(3, unit.getStars());
+    assertEquals(400, unit.getMaxHealth());
+    assertEquals(400, unit.getHealth());
+    assertEquals(80, unit.getAttack());
+  }
+
+  /**
+   * Caixa negra - particio invalida (frontera): una unitat de 3 estrelles no pot pujar mes.
+   * Es llança IllegalStateException i les estadistiques no canvien.
+   */
+  @Test
+  void upgradeAtMaxStarsThrows() {
+    Unit unit = new Unit("Cavaller", 3, 100, 20, Trait.GUERRER);
+    unit.upgrade();
+    unit.upgrade();
+    assertThrows(IllegalStateException.class, unit::upgrade);
+    assertEquals(3, unit.getStars());
+    assertEquals(80, unit.getAttack());
+  }
 }
