@@ -2,6 +2,7 @@ package edu.uab.tqs.autobattler.model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -132,5 +133,18 @@ class UnitTest {
     Unit unit = new Unit("Cavaller", 3, 100, 20, Trait.GUERRER);
     assertThrows(IllegalArgumentException.class, () -> unit.takeDamage(-1));
     assertEquals(100, unit.getHealth());
+  }
+
+  // ---------------------------------------------------------------------------
+  // isAlive
+  // ---------------------------------------------------------------------------
+
+  /**
+   * Caixa negra - particio "viva": una unitat nova (vida maxima) esta viva.
+   */
+  @Test
+  void isAliveNewUnitIsAlive() {
+    Unit unit = new Unit("Cavaller", 3, 100, 20, Trait.GUERRER);
+    assertTrue(unit.isAlive());
   }
 }
