@@ -134,6 +134,15 @@ public class Player {
     return health <= 0;
   }
 
+  /**
+   * Afegeix experiencia al jugador.
+   *
+   * @param amount experiencia guanyada
+   */
+  public void addXp(int amount) {
+    xp += amount;
+  }
+
   public String getName() {
     return name;
   }
