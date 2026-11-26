@@ -4,6 +4,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 /**
  * Tests de la classe Board (tauler de 4 files x 7 columnes).
@@ -32,5 +34,31 @@ class BoardTest {
   void isValidPositionInsideBoard() {
     Board board = new Board();
     assertTrue(board.isValidPosition(2, 3));
+  }
+
+  /**
+   * Caixa negra - valors limit i frontera de files (rang [0, 3]) i columnes (rang [0, 6]):
+   * -1 i 4 / 7 son fora, 0 i 3 / 6 son dins (les quatre cantonades del tauler).
+   *
+   * <p>Caixa blanca - decision i condition coverage de la condicio
+   * {@code row >= 0 && row < ROWS && col >= 0 && col < COLS}:
+   * decisio certa (cantonades) i falsa; cada condicio atomica es fa falsa almenys un cop:
+   * row &gt;= 0 (fila -1), row &lt; ROWS (fila 4), col &gt;= 0 (col -1), col &lt; COLS (col 7).
+   */
+  @ParameterizedTest(name = "({0}, {1}) -> {2}")
+  @CsvSource({
+      "0, 0, true",
+      "0, 6, true",
+      "3, 0, true",
+      "3, 6, true",
+      "-1, 3, false",
+      "4, 3, false",
+      "2, -1, false",
+      "2, 7, false",
+      "-5, 20, false"
+  })
+  void isValidPositionLimitsAndConditionCoverage(int row, int col, boolean expected) {
+    Board board = new Board();
+    assertEquals(expected, board.isValidPosition(row, col));
   }
 }
