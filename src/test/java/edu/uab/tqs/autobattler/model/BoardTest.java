@@ -1,6 +1,7 @@
 package edu.uab.tqs.autobattler.model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
@@ -60,5 +61,25 @@ class BoardTest {
   void isValidPositionLimitsAndConditionCoverage(int row, int col, boolean expected) {
     Board board = new Board();
     assertEquals(expected, board.isValidPosition(row, col));
+  }
+
+  // ---------------------------------------------------------------------------
+  // place / getUnitAt
+  // ---------------------------------------------------------------------------
+
+  /** Crea una unitat de prova. */
+  private static Unit knight() {
+    return new Unit("Cavaller", 1, 100, 10, Trait.GUERRER);
+  }
+
+  /**
+   * Caixa negra - particio valida: col·locar una unitat en una casella buida i valida.
+   */
+  @Test
+  void placeUnitInEmptyCell() {
+    Board board = new Board();
+    Unit unit = knight();
+    board.place(unit, 1, 2);
+    assertSame(unit, board.getUnitAt(1, 2));
   }
 }
