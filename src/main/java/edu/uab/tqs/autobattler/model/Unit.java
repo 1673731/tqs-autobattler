@@ -141,12 +141,18 @@ public class Unit {
   }
 
   /**
-   * Or que s'obte en vendre la unitat.
+   * Or que s'obte en vendre la unitat: cost * 3^(estrelles - 1),
+   * perque una unitat de n estrelles equival a 3 unitats de n-1 estrelles.
    *
    * @return valor de venda
    */
   public int getSellValue() {
-    return cost;
+    int value = cost;
+    // Bucle simple: s'executa stars-1 vegades (entre 0 i 2)
+    for (int i = 1; i < stars; i++) {
+      value *= 3;
+    }
+    return value;
   }
 
   public String getName() {
