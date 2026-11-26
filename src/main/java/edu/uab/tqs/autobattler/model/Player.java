@@ -71,10 +71,24 @@ public class Player {
   /**
    * Gasta or (comprar unitats, refrescar la botiga...).
    *
+   * <p>Precondicions: amount &gt;= 0 i amount &lt;= gold.
+   * Postcondicio: gold = gold_anterior - amount.
+   *
    * @param amount quantitat a gastar
+   * @throws IllegalArgumentException si la quantitat es negativa
+   * @throws IllegalStateException    si no hi ha prou or
    */
   public void spendGold(int amount) {
+    if (amount < 0) {
+      throw new IllegalArgumentException("No es pot gastar una quantitat negativa");
+    }
+    if (amount > gold) {
+      throw new IllegalStateException("No hi ha prou or");
+    }
+    int previousGold = gold;
     gold -= amount;
+    assert gold == previousGold - amount;
+    assert invariant();
   }
 
   public String getName() {
