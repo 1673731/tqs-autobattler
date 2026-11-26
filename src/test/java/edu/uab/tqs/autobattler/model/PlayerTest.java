@@ -1,6 +1,7 @@
 package edu.uab.tqs.autobattler.model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.Test;
 
@@ -39,5 +40,38 @@ class PlayerTest {
     Player player = new Player("Marc");
     player.addGold(5);
     assertEquals(5, player.getGold());
+  }
+
+  /**
+   * Caixa negra - particions invalides del nom: null i buit.
+   */
+  @Test
+  void constructorInvalidNameThrows() {
+    assertThrows(IllegalArgumentException.class, () -> new Player(null));
+    assertThrows(IllegalArgumentException.class, () -> new Player(""));
+  }
+
+  /**
+   * Caixa negra - valor limit: afegir 0 d'or no canvia res;
+   * l'or s'acumula entre crides.
+   */
+  @Test
+  void addGoldZeroAndAccumulates() {
+    Player player = new Player("Marc");
+    player.addGold(0);
+    assertEquals(0, player.getGold());
+    player.addGold(3);
+    player.addGold(4);
+    assertEquals(7, player.getGold());
+  }
+
+  /**
+   * Caixa negra - particio invalida (or negatiu) amb la frontera -1.
+   */
+  @Test
+  void addGoldNegativeThrows() {
+    Player player = new Player("Marc");
+    assertThrows(IllegalArgumentException.class, () -> player.addGold(-1));
+    assertEquals(0, player.getGold());
   }
 }
