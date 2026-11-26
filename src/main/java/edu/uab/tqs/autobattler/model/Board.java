@@ -1,5 +1,8 @@
 package edu.uab.tqs.autobattler.model;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * Tauler on el jugador col·loca les seves unitats (4 files x 7 columnes).
  */
@@ -107,6 +110,23 @@ public class Board {
     }
     assert count >= 0 && count <= ROWS * COLS;
     return count;
+  }
+
+  /**
+   * Llista de les unitats del tauler, en ordre de fila i columna.
+   * 
+   * @return llista d'unitats
+   */
+  public List<Unit> getAliveUnits() {
+    List<Unit> result = new ArrayList<>();
+    for (int row=0; row < ROWS; row++) {
+      for (int col = 0; col < COLS; col++) {
+        if (cells[row][col] != null) {
+          result.add(cells[row][col]);
+        }
+      }
+    }
+    return result;
   }
 
   public int getRows() {
