@@ -91,6 +91,15 @@ public class Player {
     assert invariant();
   }
 
+  /**
+   * Interes que guanya el jugador al final de la ronda: 1 d'or per cada 10 que tingui.
+   *
+   * @return or d'interes
+   */
+  public int calculateInterest() {
+    return gold / 10;
+  }
+
   public String getName() {
     return name;
   }
