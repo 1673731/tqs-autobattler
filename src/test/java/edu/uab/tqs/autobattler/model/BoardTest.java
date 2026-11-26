@@ -140,6 +140,7 @@ class BoardTest {
     Board board = new Board();
     assertNull(board.getUnitAt(2, 2));
   }
+
   @Test
   void removeUnitFromOccupiedCell() {
     Board board = new Board();
@@ -149,4 +150,35 @@ class BoardTest {
     assertSame(unit, removed);
     assertNull(board.getUnitAt(2,4));
   }
+  /**
+   * Caixa negra - particio "casella buida": treure d'una casella valida sense unitat
+   * retorna null i no canvia res.
+   */
+  @Test
+  void removeFromEmptyCellReturnsNull() {
+    Board board = new Board();
+    assertNull(board.remove(0,0));
+    assertEquals(0, board.countUnits());
+  }
+  /**
+   * Caixa negra - particio invalida: posicions fora del tauler (fronteres -1 i 4/7).
+   */
+  @ParameterizedTest 
+  @CsvSource ({"-1,0" , "4,0" , "0, -1" , "0, 7"})
+  void removeOutOfBoardThrows(int row, int col) {
+    Board board = new Board();
+    assertThrows(IllegalArgumentException.class, () -> board.remove(row, col));
+  }
+
+  /**
+   * Caixa negra - despres de treure una unitat, la casella es pot tornar a ocupar.
+   */
+  @Test void removeThenPlaceAgain() {
+    Board board = new Board();
+    board.place(knight(), 1, 1);
+    board.remove(1, 1);
+    Unit other = knight();
+    board.place(other,1,1);
+    assertSame(other, board.getUnitAt(1,1));
+  }  
 }
