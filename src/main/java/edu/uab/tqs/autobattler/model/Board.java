@@ -31,6 +31,28 @@ public class Board {
   }
 
   /**
+   * Col·loca una unitat a una casella.
+   *
+   * @param unit unitat
+   * @param row  fila
+   * @param col  columna
+   */
+  public void place(Unit unit, int row, int col) {
+    cells[row][col] = unit;
+  }
+
+  /**
+   * Retorna la unitat d'una casella.
+   *
+   * @param row fila
+   * @param col columna
+   * @return la unitat, o null si la casella es buida
+   */
+  public Unit getUnitAt(int row, int col) {
+    return cells[row][col];
+  }
+
+  /**
    * Nombre d'unitats col·locades al tauler.
    * Versio inicial (TDD "fake it").
    *
