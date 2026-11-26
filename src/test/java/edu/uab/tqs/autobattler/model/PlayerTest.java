@@ -199,4 +199,42 @@ class PlayerTest {
     assertEquals(2, player.getXp());
     assertEquals(1, player.getLevel());
   }
+
+  /**
+   * Automatitzacio - data driven amb levels.csv.
+   * Caixa negra: valors limit de cada nivell (xp necessaria = nivell * 4; acumulada:
+   * 4, 12, 24, 40, 60).
+   * Caixa blanca - loop testing del bucle while de pujada de nivell: 0, 1, 2 iteracions,
+   * un valor tipic (3), max-1 (4), max (5) i intent de max+1 (el bucle s'atura pel nivell maxim).
+   */
+  @ParameterizedTest(name = "+{0} xp -> nivell {1}, xp {2} ({3})")
+  @CsvFileSource(resources = "/levels.csv", numLinesToSkip = 1)
+  void addXpDataDriven(int xpAdded, int expectedLevel, int expectedXp, String description) {
+    Player player = new Player("Marc");
+    player.addXp(xpAdded);
+    assertEquals(expectedLevel, player.getLevel(), description);
+    assertEquals(expectedXp, player.getXp(), description);
+  }
+
+  /**
+   * Caixa negra - l'experiencia sobrant es conserva entre crides
+   * (3 + 3 = 6 -> nivell 2 amb 2 d'xp).
+   */
+  @Test
+  void addXpAccumulatesBetweenCalls() {
+    Player player = new Player("Marc");
+    player.addXp(3);
+    player.addXp(3);
+    assertEquals(2, player.getLevel());
+    assertEquals(2, player.getXp());
+  }
+
+  /**
+   * Caixa negra - particio invalida: experiencia negativa (frontera -1).
+   */
+  @Test
+  void addXpNegativeThrows() {
+    Player player = new Player("Marc");
+    assertThrows(IllegalArgumentException.class, () -> player.addXp(-1));
+  }
 }

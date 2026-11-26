@@ -1,0 +1,13 @@
+xpAdded,expectedLevel,expectedXp,description
+0,1,0,loop 0 iteracions (xp zero)
+3,1,3,frontera abans del nivell 2 (0 iteracions)
+4,2,0,limit nivell 2 (1 iteracio)
+5,2,1,frontera despres del nivell 2
+11,2,7,frontera abans del nivell 3
+12,3,0,limit nivell 3 (2 iteracions)
+24,4,0,limit nivell 4 (3 iteracions - valor tipic)
+40,5,0,limit nivell 5 (max-1 iteracions)
+59,5,19,frontera abans del nivell maxim
+60,6,0,limit nivell maxim (max iteracions)
+61,6,0,frontera: per sobre del maxim no es guarda xp
+1000,6,0,particio molt per sobre del maxim
