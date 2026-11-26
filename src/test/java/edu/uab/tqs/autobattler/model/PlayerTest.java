@@ -115,4 +115,18 @@ class PlayerTest {
     assertThrows(IllegalArgumentException.class, () -> player.spendGold(-1));
     assertEquals(10, player.getGold());
   }
+
+  // ---------------------------------------------------------------------------
+  // calculateInterest
+  // ---------------------------------------------------------------------------
+
+  /**
+   * Caixa negra - particio "or entre 10 i 49": 1 d'interes per cada 10 d'or.
+   */
+  @Test
+  void calculateInterestOneGoldPerTen() {
+    Player player = new Player("Marc");
+    player.addGold(30);
+    assertEquals(3, player.calculateInterest());
+  }
 }
