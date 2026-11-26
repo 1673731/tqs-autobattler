@@ -98,13 +98,12 @@ public class Unit {
   }
 
   /**
-   * Indica si la unitat segueix viva.
-   * Versio inicial (TDD "fake it"): implementacio minima que fa passar el primer test.
+   * Indica si la unitat segueix viva (vida estrictament positiva).
    *
-   * @return true si la unitat esta viva
+   * @return true si health &gt; 0
    */
   public boolean isAlive() {
-    return true;
+    return health > 0;
   }
 
   public String getName() {
