@@ -74,4 +74,19 @@ class PlayerTest {
     assertThrows(IllegalArgumentException.class, () -> player.addGold(-1));
     assertEquals(0, player.getGold());
   }
+
+  // ---------------------------------------------------------------------------
+  // spendGold
+  // ---------------------------------------------------------------------------
+
+  /**
+   * Caixa negra - particio valida: gastar menys or del que es te.
+   */
+  @Test
+  void spendGoldLessThanAvailable() {
+    Player player = new Player("Marc");
+    player.addGold(10);
+    player.spendGold(3);
+    assertEquals(7, player.getGold());
+  }
 }
