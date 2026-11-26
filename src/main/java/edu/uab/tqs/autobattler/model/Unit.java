@@ -25,7 +25,7 @@ public class Unit {
   private final int attack;
   private final Trait trait;
   private final int stars;
-  private final int health;
+  private int health;
 
   /**
    * Crea una unitat nova d'1 estrella amb la vida al maxim.
@@ -76,6 +76,15 @@ public class Unit {
         && stars >= 1 && stars <= 3
         && health >= 0 && health <= maxHealth
         && attack >= 0;
+  }
+
+  /**
+   * Resta vida a la unitat.
+   *
+   * @param amount dany rebut
+   */
+  public void takeDamage(int amount) {
+    health -= amount;
   }
 
   public String getName() {
