@@ -1,0 +1,13 @@
+gold,expectedInterest,description
+0,0,limit inferior (sense or)
+1,0,particio 0-9
+9,0,frontera abans del primer interes
+10,1,limit: primer punt d'interes
+11,1,frontera despres de 10
+19,1,frontera abans de 20
+20,2,limit 20
+35,3,particio 10-49
+49,4,frontera abans del maxim
+50,5,limit: interes maxim
+51,5,frontera despres del maxim
+100,5,particio >= 50 (topall a 5)

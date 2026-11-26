@@ -4,6 +4,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvFileSource;
 
 /**
  * Tests de la classe Player (classe de baix nivell del Model).
@@ -128,5 +130,18 @@ class PlayerTest {
     Player player = new Player("Marc");
     player.addGold(30);
     assertEquals(3, player.calculateInterest());
+  }
+
+  /**
+   * Automatitzacio - data driven: els casos es llegeixen del fitxer interest.csv.
+   * Caixa negra: cobreix les particions [0-9], [10-49], [&gt;= 50] i tots els
+   * valors limit i frontera (0, 9, 10, 11, 19, 20, 49, 50, 51). L'interes maxim es 5.
+   */
+  @ParameterizedTest(name = "or={0} -> interes={1} ({2})")
+  @CsvFileSource(resources = "/interest.csv", numLinesToSkip = 1)
+  void calculateInterestDataDriven(int gold, int expectedInterest, String description) {
+    Player player = new Player("Marc");
+    player.addGold(gold);
+    assertEquals(expectedInterest, player.calculateInterest(), description);
   }
 }
