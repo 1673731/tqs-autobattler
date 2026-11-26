@@ -1,6 +1,7 @@
 package edu.uab.tqs.autobattler.model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -146,5 +147,18 @@ class UnitTest {
   void isAliveNewUnitIsAlive() {
     Unit unit = new Unit("Cavaller", 3, 100, 20, Trait.GUERRER);
     assertTrue(unit.isAlive());
+  }
+
+  /**
+   * Caixa negra - valors limit de la vida: amb 1 de vida encara esta viva,
+   * amb 0 de vida (frontera) ja esta morta.
+   */
+  @Test
+  void isAliveLimitsOneAndZeroHealth() {
+    Unit unit = new Unit("Cavaller", 3, 100, 20, Trait.GUERRER);
+    unit.takeDamage(99);
+    assertTrue(unit.isAlive());
+    unit.takeDamage(1);
+    assertFalse(unit.isAlive());
   }
 }
