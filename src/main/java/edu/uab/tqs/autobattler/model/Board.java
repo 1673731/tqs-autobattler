@@ -105,6 +105,7 @@ public class Board {
         }
       }
     }
+    assert count >= 0 && count <= ROWS * COLS;
     return count;
   }
 
