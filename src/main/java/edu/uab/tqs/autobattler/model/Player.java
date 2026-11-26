@@ -108,12 +108,21 @@ public class Player {
   }
 
   /**
-   * Resta vida al jugador quan perd una ronda.
+   * Resta vida al jugador quan perd una ronda. La vida mai baixa de 0.
+   *
+   * <p>Precondicio: amount &gt;= 0. Postcondicio: health = max(0, health_anterior - amount).
    *
    * @param amount vida perduda
+   * @throws IllegalArgumentException si el dany es negatiu
    */
   public void takeDamage(int amount) {
-    health -= amount;
+    if (amount < 0) {
+      throw new IllegalArgumentException("El dany no pot ser negatiu");
+    }
+    int previousHealth = health;
+    health = Math.max(0, health - amount);
+    assert health == Math.max(0, previousHealth - amount);
+    assert invariant();
   }
 
   /**
