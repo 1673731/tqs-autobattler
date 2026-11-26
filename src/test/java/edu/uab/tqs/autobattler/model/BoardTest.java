@@ -140,4 +140,13 @@ class BoardTest {
     Board board = new Board();
     assertNull(board.getUnitAt(2, 2));
   }
+  @Test
+  void removeUnitFromOccupiedCell() {
+    Board board = new Board();
+    Unit unit = knight();
+    board.place(unit, 2,4);
+    Unit removed = board.remove(2, 4);
+    assertSame(unit, removed);
+    assertNull(board.getUnitAt(2,4));
+  }
 }
