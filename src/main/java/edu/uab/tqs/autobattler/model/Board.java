@@ -92,12 +92,20 @@ public class Board {
 
   /**
    * Nombre d'unitats col·locades al tauler.
-   * Versio inicial (TDD "fake it").
+   * Recorre el tauler 
    *
    * @return nombre d'unitats
    */
   public int countUnits() {
-    return 0;
+    int count = 0;
+    for (int row=0; row < ROWS; row++) {
+      for (int col=0; col < COLS; col++) {
+        if (cells[row][col] != null) {
+          count++;
+        }
+      }
+    }
+    return count;
   }
 
   public int getRows() {
