@@ -67,6 +67,18 @@ public class Board {
   }
 
   /**
+   * Treu unitat d'una cassella.
+   * 
+   * @param row fila
+   * @param col columna
+   * @return la unitat que hi havia
+   */
+  public Unit remove(int row, int col) {
+    Unit unit= cells[row][col];
+    cells[row][col] = null;
+    return unit;
+  }
+  /**
    * Precondicio comuna: la posicio ha de ser dins del tauler.
    */
   private void checkPosition(int row, int col) {
