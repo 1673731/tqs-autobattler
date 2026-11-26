@@ -68,6 +68,15 @@ public class Player {
     assert invariant();
   }
 
+  /**
+   * Gasta or (comprar unitats, refrescar la botiga...).
+   *
+   * @param amount quantitat a gastar
+   */
+  public void spendGold(int amount) {
+    gold -= amount;
+  }
+
   public String getName() {
     return name;
   }
