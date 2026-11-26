@@ -131,9 +131,22 @@ public class Unit {
 
   /**
    * Recupera tota la vida (s'utilitza al final de cada ronda de combat).
+   *
+   * <p>Postcondicio: health == maxHealth i la unitat esta viva.
    */
   public void restoreHealth() {
     health = maxHealth;
+    assert health == maxHealth && isAlive();
+    assert invariant();
+  }
+
+  /**
+   * Or que s'obte en vendre la unitat.
+   *
+   * @return valor de venda
+   */
+  public int getSellValue() {
+    return cost;
   }
 
   public String getName() {
