@@ -97,6 +97,16 @@ public class Unit {
     assert invariant();
   }
 
+  /**
+   * Indica si la unitat segueix viva.
+   * Versio inicial (TDD "fake it"): implementacio minima que fa passar el primer test.
+   *
+   * @return true si la unitat esta viva
+   */
+  public boolean isAlive() {
+    return true;
+  }
+
   public String getName() {
     return name;
   }
