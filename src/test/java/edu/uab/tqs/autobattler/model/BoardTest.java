@@ -9,6 +9,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+import java.util.List;
 
 /**
  * Tests de la classe Board (tauler de 4 files x 7 columnes).
@@ -239,5 +240,20 @@ class BoardTest {
     board.place(knight(), 1, 2);
     board.remove(1, 1);
     assertEquals(1, board.countUnits());
+  }
+
+  /**
+   * Caixa negra - particio "totes unitats vives": retorna totes les unitats, en ordre
+   * de fila i columna.
+   */
+  @Test
+  void getAliveUnits() {
+    Board board = new Board();
+    Unit a = knight();
+    Unit b = knight();
+    board.place(b,2,0);
+    board.place(a,0,3);
+    List<Unit> alive = board.getAliveUnits();
+    assertEquals(List.of(a,b), alive);
   }
 }
