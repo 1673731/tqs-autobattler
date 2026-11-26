@@ -121,11 +121,13 @@ public class Board {
     List<Unit> result = new ArrayList<>();
     for (int row=0; row < ROWS; row++) {
       for (int col = 0; col < COLS; col++) {
-        if (cells[row][col] != null) {
-          result.add(cells[row][col]);
+        Unit cell = cells[row][col];
+        if (cell != null && cell.isAlive()) {
+          result.add(cell);
         }
       }
     }
+    assert result.stream().allMatch(Unit::isAlive);
     return result;
   }
 
