@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
 /**
@@ -98,5 +99,38 @@ class UnitTest {
     Unit unit = new Unit("Cavaller", 3, 100, 20, Trait.GUERRER);
     unit.takeDamage(30);
     assertEquals(70, unit.getHealth());
+  }
+
+  /**
+   * Caixa negra - valors limit respecte la vida actual (100):
+   * vida-1 (queda 1), vida exacta (queda 0) i vida+1 (no pot quedar negativa: queda 0).
+   */
+  @ParameterizedTest
+  @CsvSource({"99, 1", "100, 0", "101, 0", "1000, 0"})
+  void takeDamageAroundHealthLimit(int damage, int expectedHealth) {
+    Unit unit = new Unit("Cavaller", 3, 100, 20, Trait.GUERRER);
+    unit.takeDamage(damage);
+    assertEquals(expectedHealth, unit.getHealth());
+  }
+
+  /**
+   * Caixa negra - valor limit inferior valid: dany 0 no canvia la vida.
+   */
+  @Test
+  void takeDamageZeroDoesNotChangeHealth() {
+    Unit unit = new Unit("Cavaller", 3, 100, 20, Trait.GUERRER);
+    unit.takeDamage(0);
+    assertEquals(100, unit.getHealth());
+  }
+
+  /**
+   * Caixa negra - particio invalida (dany negatiu) amb la frontera -1:
+   * no es pot "curar" amb dany negatiu, es llança excepcio i la vida no canvia.
+   */
+  @Test
+  void takeDamageNegativeThrows() {
+    Unit unit = new Unit("Cavaller", 3, 100, 20, Trait.GUERRER);
+    assertThrows(IllegalArgumentException.class, () -> unit.takeDamage(-1));
+    assertEquals(100, unit.getHealth());
   }
 }
