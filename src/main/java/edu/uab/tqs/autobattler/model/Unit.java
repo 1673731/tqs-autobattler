@@ -2,8 +2,22 @@ package edu.uab.tqs.autobattler.model;
 
 /**
  * Unitat (campio) que el jugador compra a la botiga i col·loca al tauler.
+ *
+ * <p>Programacio per contracte:
+ * <ul>
+ *   <li>Precondicions: es comproven amb excepcions (IllegalArgumentException /
+ *       IllegalStateException) perque poden venir de dades incorrectes.</li>
+ *   <li>Postcondicions i invariant: es comproven amb {@code assert} (actius amb -ea als tests).</li>
+ *   <li>Invariant de classe: 1 &lt;= cost &lt;= 5, 1 &lt;= estrelles &lt;= 3,
+ *       0 &lt;= vida &lt;= vidaMaxima, atac &gt;= 0.</li>
+ * </ul>
  */
 public class Unit {
+
+  /** Cost minim d'una unitat a la botiga. */
+  public static final int MIN_COST = 1;
+  /** Cost maxim d'una unitat a la botiga. */
+  public static final int MAX_COST = 5;
 
   private final String name;
   private final int cost;
@@ -21,8 +35,25 @@ public class Unit {
    * @param maxHealth vida maxima
    * @param attack    dany que fa per atac
    * @param trait     sinergia de la unitat
+   * @throws IllegalArgumentException si no es compleix alguna precondicio
    */
   public Unit(String name, int cost, int maxHealth, int attack, Trait trait) {
+    // Precondicions
+    if (name == null || name.isBlank()) {
+      throw new IllegalArgumentException("El nom no pot ser buit");
+    }
+    if (cost < MIN_COST || cost > MAX_COST) {
+      throw new IllegalArgumentException("El cost ha d'estar entre " + MIN_COST + " i " + MAX_COST);
+    }
+    if (maxHealth <= 0) {
+      throw new IllegalArgumentException("La vida maxima ha de ser positiva");
+    }
+    if (attack < 0) {
+      throw new IllegalArgumentException("L'atac no pot ser negatiu");
+    }
+    if (trait == null) {
+      throw new IllegalArgumentException("La sinergia no pot ser null");
+    }
     this.name = name;
     this.cost = cost;
     this.maxHealth = maxHealth;
@@ -30,6 +61,21 @@ public class Unit {
     this.trait = trait;
     this.stars = 1;
     this.health = maxHealth;
+    // Postcondicio: la unitat neix amb 1 estrella i la vida al maxim
+    assert this.stars == 1 && this.health == this.maxHealth;
+    assert invariant();
+  }
+
+  /**
+   * Invariant de classe: s'ha de complir despres de qualsevol operacio publica.
+   *
+   * @return true si l'estat de la unitat es consistent
+   */
+  private boolean invariant() {
+    return cost >= MIN_COST && cost <= MAX_COST
+        && stars >= 1 && stars <= 3
+        && health >= 0 && health <= maxHealth
+        && attack >= 0;
   }
 
   public String getName() {
