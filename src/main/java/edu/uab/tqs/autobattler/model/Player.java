@@ -107,6 +107,24 @@ public class Player {
     return interest;
   }
 
+  /**
+   * Resta vida al jugador quan perd una ronda.
+   *
+   * @param amount vida perduda
+   */
+  public void takeDamage(int amount) {
+    health -= amount;
+  }
+
+  /**
+   * Indica si el jugador ha quedat eliminat.
+   *
+   * @return true si no li queda vida
+   */
+  public boolean isEliminated() {
+    return health <= 0;
+  }
+
   public String getName() {
     return name;
   }
