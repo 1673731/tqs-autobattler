@@ -191,4 +191,53 @@ class BoardTest {
     board.place(knight(), 2, 5);
     assertEquals(2, board.countUnits());
   }
+
+  /**
+   * Caixa blanca - loop testing del bucle de counUnits.
+   * Es comprova el comportament del cos del bucle (comptador):
+   * - tauler buit: el comptador no s'incrementa mai (0 unitats)
+   * - una unitat a la primera iteracio de tots dos bucles (0, 0)
+   * - una unitat a l'ultima iteracio de tots dos bucles (3, 6)
+   * - una fila completa: totes les iteracions del bucle intern en una sola iteracio de l'extern
+   * - tauler ple: totes les iteracions de tots dos bucles incrementen (28 = maxim)
+   */
+  @Test
+  void countUnitsLoopTesting() {
+    Board empty = new Board();
+    assertEquals(0, empty.countUnits());
+
+    Board first = new Board();
+    first.place(knight(),0,0);
+    assertEquals(1, first.countUnits());
+
+    Board last = new Board();
+    last.place(knight(),3,6);
+    assertEquals(1, last.countUnits());
+
+    Board fullRow = new Board();
+    for (int col=0; col < Board.COLS; col++) {
+      fullRow.place(knight(),2,col);
+    }
+    assertEquals(7, fullRow.countUnits());
+
+    Board full = new Board();
+    for (int row = 0; row < Board.ROWS; row++) {
+      for (int col = 0; col < Board.COLS; col++) {
+        full.place(knight(), row, col);
+      }
+    }
+    assertEquals(28, full.countUnits());
+  }
+
+  /**
+   * Caixa negra - treure una unitat fa baixar el recompte
+   */
+  @Test
+  void countUnitsDecreasesAfterRemove() {
+    Board board = new Board();
+    board.place(knight(), 1, 1);
+    board.place(knight(), 1, 2);
+    board.remove(1, 1);
+    assertEquals(1, board.countUnits());
+  }
 }
