@@ -256,4 +256,35 @@ class BoardTest {
     List<Unit> alive = board.getAliveUnits();
     assertEquals(List.of(a,b), alive);
   }
+
+  /**
+   * Caixa negra - particio "algunes mortes": les unitats mortes (vida 0) no es retornen.
+   *
+   */
+  @Test void getAliveUnitsExcludesDeadUnits() {
+    Board board = new Board();
+    Unit alive = knight();
+    Unit dead = knight();
+    dead.takeDamage(100);
+    board.place(dead,0,0);
+    board.place(alive,1,0);
+    assertEquals(List.of(alive), board.getAliveUnits());
+  }
+
+  /**
+   * Caixa negra - valors limit: tauler buit (llista buida) i totes les unitats mortes
+   * (llista buida, encara que el tauler no sigui buit).
+   */
+  @Test
+  void getAliveUnitsEmptyResults() {
+    Board empty = new Board();
+    assertTrue(empty.getAliveUnits().isEmpty());
+
+    Board allDead = new Board();
+    Unit dead = knight();
+    dead.takeDamage(100);
+    allDead.place(dead, 3, 6);
+    assertTrue(allDead.getAliveUnits().isEmpty());
+    assertEquals(1, allDead.countUnits());
+  }
 }
