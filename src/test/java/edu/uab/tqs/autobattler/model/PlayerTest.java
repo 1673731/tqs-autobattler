@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvFileSource;
+import org.junit.jupiter.params.provider.CsvSource;
 
 /**
  * Tests de la classe Player (classe de baix nivell del Model).
@@ -159,5 +160,28 @@ class PlayerTest {
     player.takeDamage(15);
     assertEquals(85, player.getHealth());
     assertFalse(player.isEliminated());
+  }
+
+  /**
+   * Caixa negra - valors limit de la vida (100): perdre 99 (queda 1, segueix en joc),
+   * perdre 100 (queda 0, eliminat) i perdre 101 (frontera: la vida no pot ser negativa).
+   */
+  @ParameterizedTest
+  @CsvSource({"99, 1, false", "100, 0, true", "101, 0, true"})
+  void takeDamageLimits(int damage, int expectedHealth, boolean eliminated) {
+    Player player = new Player("Marc");
+    player.takeDamage(damage);
+    assertEquals(expectedHealth, player.getHealth());
+    assertEquals(eliminated, player.isEliminated());
+  }
+
+  /**
+   * Caixa negra - particio invalida: dany negatiu (frontera -1).
+   */
+  @Test
+  void takeDamageNegativeThrows() {
+    Player player = new Player("Marc");
+    assertThrows(IllegalArgumentException.class, () -> player.takeDamage(-1));
+    assertEquals(100, player.getHealth());
   }
 }
