@@ -129,6 +129,13 @@ public class Unit {
     assert invariant();
   }
 
+  /**
+   * Recupera tota la vida (s'utilitza al final de cada ronda de combat).
+   */
+  public void restoreHealth() {
+    health = maxHealth;
+  }
+
   public String getName() {
     return name;
   }
