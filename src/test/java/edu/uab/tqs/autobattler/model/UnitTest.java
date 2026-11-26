@@ -84,4 +84,19 @@ class UnitTest {
     assertThrows(IllegalArgumentException.class, () -> new Unit("  ", 1, 100, 10, Trait.MAG));
     assertThrows(IllegalArgumentException.class, () -> new Unit("Unitat", 1, 100, 10, null));
   }
+
+  // ---------------------------------------------------------------------------
+  // takeDamage
+  // ---------------------------------------------------------------------------
+
+  /**
+   * Caixa negra - particio valida: dany positiu menor que la vida actual.
+   * La vida es redueix exactament en el dany rebut.
+   */
+  @Test
+  void takeDamageLowerThanHealthReducesHealth() {
+    Unit unit = new Unit("Cavaller", 3, 100, 20, Trait.GUERRER);
+    unit.takeDamage(30);
+    assertEquals(70, unit.getHealth());
+  }
 }
