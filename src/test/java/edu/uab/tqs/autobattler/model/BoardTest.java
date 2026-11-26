@@ -1,7 +1,9 @@
 package edu.uab.tqs.autobattler.model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
@@ -81,5 +83,61 @@ class BoardTest {
     Unit unit = knight();
     board.place(unit, 1, 2);
     assertSame(unit, board.getUnitAt(1, 2));
+  }
+
+  /**
+   * Caixa negra - valor limit: col·locar a les cantonades oposades (0,0) i (3,6).
+   */
+  @Test
+  void placeOnCornerLimits() {
+    Board board = new Board();
+    Unit a = knight();
+    Unit b = knight();
+    board.place(a, 0, 0);
+    board.place(b, 3, 6);
+    assertSame(a, board.getUnitAt(0, 0));
+    assertSame(b, board.getUnitAt(3, 6));
+  }
+
+  /**
+   * Caixa negra - particio invalida: posicions fora del tauler (fronteres -1 i 4/7).
+   * Es llança IllegalArgumentException en lloc d'ArrayIndexOutOfBoundsException.
+   */
+  @ParameterizedTest
+  @CsvSource({"-1, 0", "4, 0", "0, -1", "0, 7"})
+  void placeOutOfBoardThrows(int row, int col) {
+    Board board = new Board();
+    assertThrows(IllegalArgumentException.class, () -> board.place(knight(), row, col));
+    assertThrows(IllegalArgumentException.class, () -> board.getUnitAt(row, col));
+  }
+
+  /**
+   * Caixa negra - particio invalida: casella ja ocupada. La unitat original es manté.
+   */
+  @Test
+  void placeOnOccupiedCellThrows() {
+    Board board = new Board();
+    Unit first = knight();
+    board.place(first, 1, 1);
+    assertThrows(IllegalStateException.class, () -> board.place(knight(), 1, 1));
+    assertSame(first, board.getUnitAt(1, 1));
+  }
+
+  /**
+   * Caixa negra - particio invalida: unitat null.
+   */
+  @Test
+  void placeNullUnitThrows() {
+    Board board = new Board();
+    assertThrows(IllegalArgumentException.class, () -> board.place(null, 1, 1));
+  }
+
+  /**
+   * Caixa negra - una casella valida sense unitat retorna null.
+   */
+  @Test
+  void getUnitAtEmptyCellReturnsNull() {
+    Board board = new Board();
+    assertNull(board.getUnitAt(2, 2));
   }
 }
