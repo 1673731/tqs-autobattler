@@ -254,4 +254,20 @@ class UnitTest {
     Unit unit = new Unit("Cavaller", 3, 100, 20, Trait.GUERRER);
     assertEquals(3, unit.getSellValue());
   }
+
+  /**
+   * Caixa blanca - loop testing del bucle simple de getSellValue (itera stars-1 vegades,
+   * maxim 2): 0 iteracions (1 estrella), 1 iteracio (2 estrelles) i el maxim de
+   * 2 iteracions (3 estrelles). Cada estrella extra triplica el valor
+   * (fan falta 3 unitats per pujar d'estrella).
+   */
+  @ParameterizedTest
+  @CsvSource({"0, 3", "1, 9", "2, 27"})
+  void getSellValueLoopTesting(int upgrades, int expectedValue) {
+    Unit unit = new Unit("Cavaller", 3, 100, 20, Trait.GUERRER);
+    for (int i = 0; i < upgrades; i++) {
+      unit.upgrade();
+    }
+    assertEquals(expectedValue, unit.getSellValue());
+  }
 }
