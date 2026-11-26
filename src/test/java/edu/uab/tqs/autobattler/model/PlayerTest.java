@@ -184,4 +184,19 @@ class PlayerTest {
     assertThrows(IllegalArgumentException.class, () -> player.takeDamage(-1));
     assertEquals(100, player.getHealth());
   }
+
+  // ---------------------------------------------------------------------------
+  // addXp
+  // ---------------------------------------------------------------------------
+
+  /**
+   * Caixa negra - particio "no arriba al seguent nivell": l'experiencia s'acumula.
+   */
+  @Test
+  void addXpBelowThresholdAccumulates() {
+    Player player = new Player("Marc");
+    player.addXp(2);
+    assertEquals(2, player.getXp());
+    assertEquals(1, player.getLevel());
+  }
 }
