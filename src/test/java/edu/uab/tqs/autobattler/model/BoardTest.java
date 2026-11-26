@@ -181,4 +181,14 @@ class BoardTest {
     board.place(other,1,1);
     assertSame(other, board.getUnitAt(1,1));
   }  
+  /**
+   * Caixa negra - particio "algunes unitats": compta les unitats col·locades.
+   */
+  @Test
+  void countUnitsAfterPlacingTwo() {
+    Board board = new Board();
+    board.place(knight(),0,0);
+    board.place(knight(), 2, 5);
+    assertEquals(2, board.countUnits());
+  }
 }
