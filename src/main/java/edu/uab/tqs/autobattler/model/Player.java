@@ -135,12 +135,40 @@ public class Player {
   }
 
   /**
-   * Afegeix experiencia al jugador.
+   * Afegeix experiencia al jugador i el puja de nivell tantes vegades com calgui.
+   * Per passar del nivell n al n+1 calen n*4 punts. Al nivell maxim l'xp es descarta.
+   *
+   * <p>Precondicio: amount &gt;= 0.
+   * Postcondicio: level &lt;= MAX_LEVEL i, si no es al maxim, xp &lt; xpToNextLevel().
    *
    * @param amount experiencia guanyada
+   * @throws IllegalArgumentException si l'experiencia es negativa
    */
   public void addXp(int amount) {
+    if (amount < 0) {
+      throw new IllegalArgumentException("L'experiencia no pot ser negativa");
+    }
     xp += amount;
+    // Bucle simple: cada iteracio puja un nivell (com a maxim MAX_LEVEL-1 iteracions).
+    // Condicio composta: hi ha prou xp I encara no s'ha arribat al nivell maxim.
+    while (xp >= xpToNextLevel() && level < MAX_LEVEL) {
+      xp -= xpToNextLevel();
+      level++;
+    }
+    if (level == MAX_LEVEL) {
+      xp = 0;
+    }
+    assert level == MAX_LEVEL || xp < xpToNextLevel();
+    assert invariant();
+  }
+
+  /**
+   * Experiencia necessaria per passar al seguent nivell.
+   *
+   * @return nivell actual * 4
+   */
+  public int xpToNextLevel() {
+    return level * 4;
   }
 
   public String getName() {
