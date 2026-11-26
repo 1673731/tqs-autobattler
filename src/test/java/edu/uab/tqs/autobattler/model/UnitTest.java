@@ -209,4 +209,19 @@ class UnitTest {
     assertEquals(3, unit.getStars());
     assertEquals(80, unit.getAttack());
   }
+
+  // ---------------------------------------------------------------------------
+  // restoreHealth
+  // ---------------------------------------------------------------------------
+
+  /**
+   * Caixa negra - particio "unitat ferida": recupera tota la vida.
+   */
+  @Test
+  void restoreHealthDamagedUnitGetsMaxHealth() {
+    Unit unit = new Unit("Cavaller", 3, 100, 20, Trait.GUERRER);
+    unit.takeDamage(40);
+    unit.restoreHealth();
+    assertEquals(100, unit.getHealth());
+  }
 }
