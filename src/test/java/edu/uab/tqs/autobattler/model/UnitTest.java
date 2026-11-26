@@ -161,4 +161,22 @@ class UnitTest {
     unit.takeDamage(1);
     assertFalse(unit.isAlive());
   }
+
+  // ---------------------------------------------------------------------------
+  // upgrade
+  // ---------------------------------------------------------------------------
+
+  /**
+   * Caixa negra - particio valida: pujar d'1 a 2 estrelles.
+   * La vida maxima i l'atac es dupliquen i la vida queda al maxim.
+   */
+  @Test
+  void upgradeFromOneStarDoublesStats() {
+    Unit unit = new Unit("Cavaller", 3, 100, 20, Trait.GUERRER);
+    unit.upgrade();
+    assertEquals(2, unit.getStars());
+    assertEquals(200, unit.getMaxHealth());
+    assertEquals(200, unit.getHealth());
+    assertEquals(40, unit.getAttack());
+  }
 }
