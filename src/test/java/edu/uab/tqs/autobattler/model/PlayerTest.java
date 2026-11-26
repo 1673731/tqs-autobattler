@@ -1,6 +1,7 @@
 package edu.uab.tqs.autobattler.model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.Test;
@@ -143,5 +144,20 @@ class PlayerTest {
     Player player = new Player("Marc");
     player.addGold(gold);
     assertEquals(expectedInterest, player.calculateInterest(), description);
+  }
+
+  // ---------------------------------------------------------------------------
+  // takeDamage / isEliminated
+  // ---------------------------------------------------------------------------
+
+  /**
+   * Caixa negra - particio valida: perdre una ronda resta vida i el jugador segueix en joc.
+   */
+  @Test
+  void takeDamageReducesHealth() {
+    Player player = new Player("Marc");
+    player.takeDamage(15);
+    assertEquals(85, player.getHealth());
+    assertFalse(player.isEliminated());
   }
 }
