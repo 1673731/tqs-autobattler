@@ -1,0 +1,3 @@
+# Finals de linia normalitzats (evita avisos LF/CRLF entre Windows i Linux del CI)
+* text=auto eol=lf
+*.cmd text eol=crlf
