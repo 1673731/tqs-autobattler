@@ -89,4 +89,30 @@ class PlayerTest {
     player.spendGold(3);
     assertEquals(7, player.getGold());
   }
+
+  /**
+   * Caixa negra - valors limit respecte l'or disponible (10):
+   * gastar exactament 10 (queda 0) es valid; gastar 11 (frontera) no es pot
+   * i l'or no canvia.
+   */
+  @Test
+  void spendGoldLimits() {
+    Player player = new Player("Marc");
+    player.addGold(10);
+    assertThrows(IllegalStateException.class, () -> player.spendGold(11));
+    assertEquals(10, player.getGold());
+    player.spendGold(10);
+    assertEquals(0, player.getGold());
+  }
+
+  /**
+   * Caixa negra - particio invalida: quantitat negativa (frontera -1).
+   */
+  @Test
+  void spendGoldNegativeThrows() {
+    Player player = new Player("Marc");
+    player.addGold(10);
+    assertThrows(IllegalArgumentException.class, () -> player.spendGold(-1));
+    assertEquals(10, player.getGold());
+  }
 }
