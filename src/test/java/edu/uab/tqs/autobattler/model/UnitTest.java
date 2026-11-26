@@ -224,4 +224,34 @@ class UnitTest {
     unit.restoreHealth();
     assertEquals(100, unit.getHealth());
   }
+
+  /**
+   * Caixa negra - valors limit: unitat morta (vida 0) torna a estar viva amb vida maxima,
+   * i unitat amb la vida al maxim es queda igual.
+   */
+  @Test
+  void restoreHealthLimitsDeadAndFullUnit() {
+    Unit dead = new Unit("Cavaller", 3, 100, 20, Trait.GUERRER);
+    dead.takeDamage(100);
+    dead.restoreHealth();
+    assertTrue(dead.isAlive());
+    assertEquals(100, dead.getHealth());
+
+    Unit full = new Unit("Cavaller", 3, 100, 20, Trait.GUERRER);
+    full.restoreHealth();
+    assertEquals(100, full.getHealth());
+  }
+
+  // ---------------------------------------------------------------------------
+  // getSellValue
+  // ---------------------------------------------------------------------------
+
+  /**
+   * Caixa negra - particio "1 estrella": es ven pel seu cost.
+   */
+  @Test
+  void getSellValueOneStarIsCost() {
+    Unit unit = new Unit("Cavaller", 3, 100, 20, Trait.GUERRER);
+    assertEquals(3, unit.getSellValue());
+  }
 }
