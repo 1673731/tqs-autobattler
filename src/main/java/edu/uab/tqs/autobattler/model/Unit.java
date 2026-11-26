@@ -18,6 +18,8 @@ public class Unit {
   public static final int MIN_COST = 1;
   /** Cost maxim d'una unitat a la botiga. */
   public static final int MAX_COST = 5;
+  /** Nombre maxim d'estrelles d'una unitat. */
+  public static final int MAX_STARS = 3;
 
   private final String name;
   private final int cost;
@@ -73,7 +75,7 @@ public class Unit {
    */
   private boolean invariant() {
     return cost >= MIN_COST && cost <= MAX_COST
-        && stars >= 1 && stars <= 3
+        && stars >= 1 && stars <= MAX_STARS
         && health >= 0 && health <= maxHealth
         && attack >= 0;
   }
@@ -108,12 +110,23 @@ public class Unit {
 
   /**
    * Puja la unitat d'estrella: duplica la vida maxima i l'atac i recupera tota la vida.
+   *
+   * <p>Precondicio: stars &lt; MAX_STARS.
+   * Postcondicio: stars = stars_anterior + 1 i health == maxHealth.
+   *
+   * @throws IllegalStateException si la unitat ja te el maxim d'estrelles
    */
   public void upgrade() {
+    if (stars >= MAX_STARS) {
+      throw new IllegalStateException("La unitat ja te " + MAX_STARS + " estrelles");
+    }
+    int previousStars = stars;
     stars++;
     maxHealth *= 2;
     attack *= 2;
     health = maxHealth;
+    assert stars == previousStars + 1 && health == maxHealth;
+    assert invariant();
   }
 
   public String getName() {
