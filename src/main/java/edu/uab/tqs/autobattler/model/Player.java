@@ -2,11 +2,17 @@ package edu.uab.tqs.autobattler.model;
 
 /**
  * Jugador: gestiona la vida, l'or, el nivell i l'experiencia.
+ *
+ * <p>Programacio per contracte: precondicions amb excepcions, postcondicions i invariant
+ * amb {@code assert}. Invariant: 0 &lt;= vida &lt;= 100, or &gt;= 0,
+ * 1 &lt;= nivell &lt;= MAX_LEVEL, xp &gt;= 0.
  */
 public class Player {
 
   /** Vida inicial del jugador. */
   public static final int INITIAL_HEALTH = 100;
+  /** Nivell maxim (= maxim d'unitats al tauler). */
+  public static final int MAX_LEVEL = 6;
 
   private final String name;
   private int health;
@@ -18,22 +24,48 @@ public class Player {
    * Crea un jugador nou amb els valors inicials.
    *
    * @param name nom del jugador
+   * @throws IllegalArgumentException si el nom es null o buit
    */
   public Player(String name) {
+    if (name == null || name.isBlank()) {
+      throw new IllegalArgumentException("El nom no pot ser buit");
+    }
     this.name = name;
     this.health = INITIAL_HEALTH;
     this.gold = 0;
     this.level = 1;
     this.xp = 0;
+    assert invariant();
+  }
+
+  /**
+   * Invariant de classe.
+   *
+   * @return true si l'estat del jugador es consistent
+   */
+  private boolean invariant() {
+    return health >= 0 && health <= INITIAL_HEALTH
+        && gold >= 0
+        && level >= 1 && level <= MAX_LEVEL
+        && xp >= 0;
   }
 
   /**
    * Afegeix or al jugador.
    *
+   * <p>Precondicio: amount &gt;= 0. Postcondicio: gold = gold_anterior + amount.
+   *
    * @param amount quantitat d'or
+   * @throws IllegalArgumentException si la quantitat es negativa
    */
   public void addGold(int amount) {
+    if (amount < 0) {
+      throw new IllegalArgumentException("No es pot afegir or negatiu");
+    }
+    int previousGold = gold;
     gold += amount;
+    assert gold == previousGold + amount;
+    assert invariant();
   }
 
   public String getName() {
