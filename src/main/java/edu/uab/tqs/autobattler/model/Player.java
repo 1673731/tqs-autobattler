@@ -13,6 +13,8 @@ public class Player {
   public static final int INITIAL_HEALTH = 100;
   /** Nivell maxim (= maxim d'unitats al tauler). */
   public static final int MAX_LEVEL = 6;
+  /** Interes maxim per ronda. */
+  public static final int MAX_INTEREST = 5;
 
   private final String name;
   private int health;
@@ -92,12 +94,17 @@ public class Player {
   }
 
   /**
-   * Interes que guanya el jugador al final de la ronda: 1 d'or per cada 10 que tingui.
+   * Interes que guanya el jugador al final de la ronda: 1 d'or per cada 10 que tingui,
+   * amb un maxim de MAX_INTEREST.
+   *
+   * <p>Postcondicio: 0 &lt;= resultat &lt;= MAX_INTEREST.
    *
    * @return or d'interes
    */
   public int calculateInterest() {
-    return gold / 10;
+    int interest = Math.min(gold / 10, MAX_INTEREST);
+    assert interest >= 0 && interest <= MAX_INTEREST;
+    return interest;
   }
 
   public String getName() {
