@@ -30,26 +30,49 @@ public class Board {
     return row >= 0 && row < ROWS && col >= 0 && col < COLS;
   }
 
-  /**
-   * Col·loca una unitat a una casella.
-   *
-   * @param unit unitat
-   * @param row  fila
-   * @param col  columna
-   */
-  public void place(Unit unit, int row, int col) {
-    cells[row][col] = unit;
-  }
-
+    /**
+     * Col·loca una unitat a una casella buida.
+     *
+     * <p>Precondicions: unit != null, posicio valida i casella buida.
+     * Postcondicio: getUnitAt(row, col) == unit.
+     *
+     * @param unit unitat
+     * @param row  fila
+     * @param col  columna
+     * @throws IllegalArgumentException si la unitat es null o la posicio no es valida
+     * @throws IllegalStateException    si la casella ja esta ocupada
+     */
+    public void place(Unit unit, int row, int col) {
+      if (unit == null) {
+        throw new IllegalArgumentException("La unitat no pot ser null");
+      }
+      checkPosition(row, col);
+      if (cells[row][col] != null) {
+        throw new IllegalStateException("La casella ja esta ocupada");
+      }
+      cells[row][col] = unit;
+      assert cells[row][col] == unit;
+    }
   /**
    * Retorna la unitat d'una casella.
    *
    * @param row fila
    * @param col columna
    * @return la unitat, o null si la casella es buida
+   * @throws IllegalArgumentException si la posicio no es valida
    */
   public Unit getUnitAt(int row, int col) {
+    checkPosition(row, col);
     return cells[row][col];
+  }
+
+  /**
+   * Precondicio comuna: la posicio ha de ser dins del tauler.
+   */
+  private void checkPosition(int row, int col) {
+    if (!isValidPosition(row, col)) {
+      throw new IllegalArgumentException("Posicio fora del tauler: (" + row + ", " + col + ")");
+    }
   }
 
   /**
