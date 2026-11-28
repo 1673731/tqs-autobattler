@@ -130,4 +130,27 @@ class CombatTest {
     assertThrows(IllegalArgumentException.class, () -> combat.computeDamage(null, 1, false));
     assertThrows(IllegalArgumentException.class, () -> combat.computeDamage(attackerWith(10), -1, false));
   }
+
+  /** Crea un tauler amb unitats a la fila 0 */
+  private static Board boardwith(int... attackHealthPairs) {
+    Board board = new Board();
+    for (int i = 0; i < attackHealthPairs.length; i+=2) {
+      board.place(new Unit ("Unitat", 1, attackHealthPairs[i + 1], attackHealthPairs[i], Trait.GUERRER), 0, i / 2);
+    }
+    return board;
+  }
+
+  /**
+   * Caixa negra
+   * particio "el jugador més fort"
+   * el jugador comença (aleatori = 0), mata a l'unica unitat enemiga d'un cop i guanya.
+   * Mock object: FakeRandomGenerator retorna sempre 0;
+   */
+  @Test void fightStrongerPlayerWins() {
+    Combat combat = new Combat(new FakeRandomGenerator(0));
+    Board player = boardwith(100, 100);
+    Board enemy = boardwith(10, 50);
+    assertEquals(Winner.PLAYER, combat.fight(player, enemy));
+
+  }
 }
