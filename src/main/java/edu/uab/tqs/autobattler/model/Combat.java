@@ -3,7 +3,7 @@ package edu.uab.tqs.autobattler.model;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
-
+import java.util.ArrayList;
 /**
  * Logica del combat entre dos taulers, incloent-hi les sinergies.
  */
@@ -74,5 +74,33 @@ public class Combat {
     }
     assert damage >= attacker.getAttack();
     return damage;
+  }
+
+  /**
+   * Simulacio d'un combat entre el tauler del jugador i de l'enemic
+   * Versio inicial: nomes ataca el jugador, sempre a la primera unitat enemiga
+   * 
+   * @param playerBoard
+   * @param enemyBoard
+   * @return guanyador del combat
+   */
+  public Winner fight(Board playerBoard, Board enemyBoard) {
+    List<Unit> playerUnits = new ArrayList<>(playerBoard.getAliveUnits());
+    List<Unit> enemyUnits = new ArrayList<>(enemyBoard.getAliveUnits());
+
+    while (!playerUnits.isEmpty() && !enemyUnits.isEmpty()) {
+        for (Unit attacker : playerUnits) {
+            Unit target = enemyUnits.get(0);
+            target.takeDamage(attacker.getAttack());
+            if (!target.isAlive()) {
+                enemyUnits.remove(target);
+            }
+        }
+    }
+    if (enemyUnits.isEmpty()) {
+        return Winner.PLAYER;
+    }
+    return Winner.ENEMY;
+
   }
 }
