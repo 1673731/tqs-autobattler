@@ -62,4 +62,16 @@ class CombatTest {
     assertEquals(5, counts.get(Trait.GUERRER));
     assertEquals(0, counts.get(Trait.MAG));
   }
+
+  private static Unit attackerWith(int attack) {
+    Unit attacker = mock(Unit.class);
+    when(attacker.getAttack()).thenReturn(attack);
+    return attacker;
+  }
+
+  @Test
+  void computeDamageNoBonusNoCritical() {
+    Combat combat = new Combat(new FakeRandomGenerator(0));
+    assertEquals(10, combat.computeDamage(attackerWith(10),1,false));
+  }
 }

@@ -41,4 +41,18 @@ public class Combat {
     assert counts.values().stream().mapToInt(Integer::intValue).sum() == units.size();
     return counts;
   }
+
+  /**
+   * Calcula el dany d'un atac
+   * 
+   * @param attacker
+   * @param sameTraitCount
+   * @param critical
+   * 
+   * @return dany final
+   */
+
+  public int computeDamage(Unit attacker, int sameTraitCount, boolean critical) {
+    return attacker.getAttack();
+  }
 }
