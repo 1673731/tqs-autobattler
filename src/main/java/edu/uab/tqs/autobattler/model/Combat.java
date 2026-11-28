@@ -73,6 +73,6 @@ public class Combat {
         damage *= 2;
     }
     assert damage >= attacker.getAttack();
-    return attacker.getAttack();
+    return damage;
   }
 }
