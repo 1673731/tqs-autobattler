@@ -49,12 +49,12 @@ class CombatTest {
     assertEquals(0, none.get(Trait.MAG));
     assertEquals(0, none.get(Trait.TIRADOR));
 
-    assertEquals(1, combat.countTraits(List.of(unit(Trait.TIRADOR))).get(Trait.TIRADOR));;
+    assertEquals(1, combat.countTraits(List.of(unit(Trait.TIRADOR))).get(Trait.TIRADOR));
     assertEquals(2, combat.countTraits(List.of(unit(Trait.TIRADOR), unit(Trait.TIRADOR))).get(Trait.TIRADOR));
 
     List<Unit> five = List.of(unit(Trait.GUERRER), unit(Trait.GUERRER), unit(Trait.GUERRER),
         unit(Trait.GUERRER),unit(Trait.GUERRER));
-        
+
     Map<Trait, Integer> counts = combat.countTraits(five);
     assertEquals(5, counts.get(Trait.GUERRER));
     assertEquals(0, counts.get(Trait.MAG));
