@@ -28,9 +28,16 @@ public class Combat {
    */
   public Map<Trait, Integer> countTraits(List<Unit> units) {
     Map<Trait, Integer> counts = new EnumMap<>(Trait.class);
-    for (Unit unit : units) {
-      counts.merge(unit.getTrait(), 1, Integer::sum);
+    for (Trait trait : Trait.values()) {
+        int count = 0;
+        for (Unit unit : units) {
+            if (unit.getTrait() == trait) {
+                count++;
+            }
+        }
+        counts.put(trait, count);
     }
+    assert counts.values().stream().mapToInt(Integer::intValue).sum() == units.size();
     return counts;
   }
 }
