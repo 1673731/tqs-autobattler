@@ -23,4 +23,38 @@ class CombatTest {
     assertEquals(2, counts.get(Trait.GUERRER));
     assertEquals(1, counts.get(Trait.MAG));
   }
+  /**
+   * Caixa Negra
+   * les sinergies sense cap unitat han de valer 0
+   */
+  @Test
+  void countTraitsItsZero() {
+    Combat combat = new Combat(new FakeRandomGenerator(0));
+    Map<Trait, Integer> counts = combat.countTraits(List.of(unit(Trait.MAG)));
+    assertEquals(0, counts.get(Trait.GUERRER));
+    assertEquals(1, counts.get(Trait.MAG));
+    assertEquals(0, counts.get(Trait.TIRADOR));
+  }
+
+  /**
+   * Caixa blanca
+   * loop testing del bucle de counTriats
+   */
+  @Test
+  void counTraitsLoopTesting() {
+    Combat combat = new Combat(new FakeRandomGenerator(0));
+
+    Map<Trait, Integer> none = combat.countTraits(List.of());
+    assertEquals(0, none.get(Trait.GUERRER));
+    assertEquals(0, none.get(Trait.MAG));
+    assertEquals(0, none.get(Trait.TIRADOR));
+
+    assertEquals(1, combat.countTraits(List.of(unit(Trait.TIRADOR))).get(Trait.TIRADOR));;
+    assertEquals(2, combat.countTraits(List.of(unit(Trait.TIRADOR), unit(Trait.TIRADOR))).get(Trait.TIRADOR));
+
+    List<Unit> five = List.of(unit(Trait.GUERRER), unit(Trait.GUERRER), unit(Trait.GUERRER),unit(Trait.GUERRER),unit(Trait.GUERRER));
+    Map<Trait, Integer> counts = combat.countTraits(five);
+    assertEquals(5, counts.get(Trait.GUERRER));
+    assertEquals(0, counts.get(Trait.MAG));
+  }
 }
