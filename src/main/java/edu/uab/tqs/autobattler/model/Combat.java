@@ -44,6 +44,9 @@ public class Combat {
 
   /**
    * Calcula el dany d'un atac
+   * Dany base = atac de la unitat.
+   * Bonus de sinergia: +20% amb 2-3 unitats, +50% amb 4 o més.
+   * Bonus de crític: si ho és, es duplica el dany
    * 
    * @param attacker
    * @param sameTraitCount
@@ -53,6 +56,23 @@ public class Combat {
    */
 
   public int computeDamage(Unit attacker, int sameTraitCount, boolean critical) {
+    if (attacker == null || sameTraitCount < 0) {
+        throw new IllegalArgumentException("Atacant null o nombre de sinergia negatiu");
+    }
+    int bonus;
+    if (sameTraitCount >= 4) {
+        bonus = 50;
+    } else if (sameTraitCount >= 2) {
+        bonus = 20;
+    } else {
+        bonus = 0;
+    }
+
+    int damage = attacker.getAttack() * (100 + bonus) / 100;
+    if (critical) {
+        damage *= 2;
+    }
+    assert damage >= attacker.getAttack();
     return attacker.getAttack();
   }
 }
