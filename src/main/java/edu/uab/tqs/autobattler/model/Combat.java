@@ -26,6 +26,7 @@ public class Combat {
    * @param units unitats a comptar
    * @return mapa sinergia -> nombre d'unitats
    */
+  
   public Map<Trait, Integer> countTraits(List<Unit> units) {
     Map<Trait, Integer> counts = new EnumMap<>(Trait.class);
     for (Trait trait : Trait.values()) {
