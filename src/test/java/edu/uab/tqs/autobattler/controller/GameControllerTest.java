@@ -123,4 +123,57 @@ class GameControllerTest {
     assertEquals(Winner.PLAYER, view.getLastWinner());
     assertEquals(100, view.getLastHealth());
   }
+
+  /**
+   * Particio empat
+   * no hi ha or extra ni perdua de vida
+   */
+  void playRoundDraw() {
+    Player player = new Player("Jugador");
+    Combat combat = mock(Combat.class);
+    when(combat.fight(any(), any())).thenReturn(Winner.DRAW);
+    GameController controller = new GameController(player, new Board(), combat, new FakeView());
+    assertEquals(Winner.DRAW, controller.playRound(new Board()));
+    assertEquals(100, player.getHealth());
+    assertEquals(0, player.getGold());
+  }
+
+  /**
+   * Valor limit de la vida: amb 10 de vida, perdre una ronda elimina el jugador;
+   * la vista mostra el final de partida i isGameOver passa a true
+   */
+  @Test
+  void playRoundLastLifeEndsGame() {
+    Player player = new Player("Jugador");
+    player.takeDamage(90);
+    Combat combat = mock(Combat.class);
+    when(combat.fight(any(), any())).thenReturn(Winner.ENEMY);
+    FakeView view = new FakeView();
+    GameController controller = new GameController(player, new Board(), combat, view);
+    assertFalse(controller.isGameOver());
+    controller.playRound(new Board());
+    assertTrue(controller.isGameOver());
+    assertTrue(view.isGameOverShown());
+  }
+
+  /**
+   * Despres de la ronda, les unitats del tauler recuperen la vida
+   * i el jugador guanya interes i experiencia
+   */
+  @Test
+  void playRoundRestoresUnitsAndGivesInterestAndXp() {
+    Player player = new Player("Jugador");
+    player.addGold(20);
+    Board board = new Board();
+    Unit unit = unit(1);
+    board.place(unit, 3, 6);
+    unit.takeDamage(60);
+    Combat combat = mock(Combat.class);
+    when(combat.fight(any(), any())).thenReturn(Winner.DRAW);
+    GameController controller = new GameController(player, board, combat, new FakeView());
+    controller.playRound(new Board());
+    assertEquals(100, unit.getHealth());
+    assertEquals(22, player.getGold());
+    assertEquals(2, player.getXp());
+  }
 }
