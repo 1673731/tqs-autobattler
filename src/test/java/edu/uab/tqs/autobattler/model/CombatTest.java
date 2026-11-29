@@ -6,12 +6,15 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Timeout;
 
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.verify;
 
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+
 
 class CombatTest {
 
@@ -152,5 +155,33 @@ class CombatTest {
     Board enemy = boardwith(10, 50);
     assertEquals(Winner.PLAYER, combat.fight(player, enemy));
 
+  }
+
+  /**
+   * Path coverage
+   * cami comença l'enemic i guanya
+   * el mock retorna 1 a la primera crida i 0 a la segona
+   */
+  @Test
+  void fightEnemyStartsAndWin() {
+    FakeRandomGenerator random = new FakeRandomGenerator(1, 0);
+    Combat combat = new Combat(random);
+    Board player = boardwith(10,50);
+    Board enemy = boardwith(100,100);
+    assertEquals(Winner.ENEMY, combat.fight(player, enemy));
+    assertEquals(2, random.getReceivedBounds().get(0));
+  }
+
+    /**
+   * Path coverage
+   * cami el bucle no comença
+   * el'enemic no te unitats, el jugador guanya
+   * no hi ha cap retorn
+   */
+  @Test
+  void fightEmptyEnemyBoardPlayerWinsWithoutTurns() {
+    FakeRandomGenerator random = new FakeRandomGenerator(0);
+    Combat combat = new Combat(random);
+    assertEquals(Winner.PLAYER, combat.fight(boardwith(10, 50), new Board()));
   }
 }
