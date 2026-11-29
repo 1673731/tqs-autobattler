@@ -40,6 +40,18 @@ public class GameController {
    * @return true si s'ha col·locat
    */
   public boolean placeUnit(Unit unit, int row, int col) {
+    if (board.countUnits() >= player.getLevel()) {
+        view.showMessage("Tauler ple: puja de nivell per tenir mes unitats");
+        return false;
+    }
+    if (player.getGold() < unit.getCost()) {
+        view.showMessage("No tens prou or");
+        return false;
+    }
+    if (!board.isValidPosition(row, col) || board.getUnitAt(row, col) != null) {
+        view.showMessage("Posicio no valida");
+        return false;
+    }
     player.spendGold(unit.getCost());
     board.place(unit, row, col);
     view.showBoard(board);
