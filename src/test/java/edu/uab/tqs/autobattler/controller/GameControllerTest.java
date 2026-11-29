@@ -105,4 +105,22 @@ class GameControllerTest {
     assertEquals(10, player.getGold());
     assertEquals(1, view.getMessages().size());
   }
+
+  /**
+   * Particio el jugador guanya
+   * Mock del combat que retorna PLAYER
+   */
+  @Test
+  void playRoundPlayerWins() {
+    Player player = new Player ("Jugador");
+    Combat combat = mock(Combat.class);
+    when(combat.fight(any(), any())).thenReturn(Winner.PLAYER);
+    FakeView view = new FakeView();
+    GameController controller = new GameController(player, new Board(), combat, view);
+    assertEquals(Winner.PLAYER, controller.playRound(new Board()));
+    assertEquals(GameController.WIN_GOLD, player.getGold());
+    assertEquals(100, player.getHealth());
+    assertEquals(Winner.PLAYER, view.getLastWinner());
+    assertEquals(100, view.getLastHealth());
+  }
 }
