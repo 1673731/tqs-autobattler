@@ -17,6 +17,7 @@ import edu.uab.tqs.autobattler.model.Trait;
 import edu.uab.tqs.autobattler.model.Unit;
 import edu.uab.tqs.autobattler.model.Winner;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestTemplate;
 
 /**
  * Tests del controlador. La Vista es substitueix per FakeView (mock fet a ma)
@@ -39,7 +40,7 @@ class GameControllerTest {
    */
   @Test
   void placeUnitWithGoldAndSpace() {
-    Player player = new Player("Marc");
+    Player player = new Player("Jugador");
     player.addGold(10);
     Board board = new Board();
     FakeView view = new FakeView();
@@ -49,5 +50,59 @@ class GameControllerTest {
     assertSame(unit, board.getUnitAt(0, 0));
     assertEquals(7, player.getGold());
     assertEquals(1, view.getBoardShown());
+  }
+
+  /**
+   * Caixa negra
+   * el tauler ja te tantes unitats com el nivell 1
+   * no es col·loca i la vista mostra un missatge
+   */
+  @Test
+  void placeUnitBoardFul() {
+    Player player = new Player("Jugador");
+    player.addGold(10);
+    Board board = new Board();
+    FakeView view = new FakeView();
+    GameController controller = new GameController(player, board, mock(Combat.class), view);
+    controller.placeUnit(unit(1), 0, 0);
+    assertFalse(controller.placeUnit(unit(1), 0, 1));
+    assertNull(board.getUnitAt(0, 1));
+    assertEquals(1, view.getMessages().size());   
+  }
+
+  /**
+   * Caixa negra
+   * valors limits de l'or = cost 3 es pot comprar
+   * amb or = cost -1 no
+   */
+  @Test
+  void placeUnitGoldLimits() {
+    Player rich = new Player("Jugador");
+    rich.addGold(3);
+    GameController ok = new GameController(rich, new Board(), mock(Combat.class), new FakeView());
+    assertTrue(ok.placeUnit(unit(3), 0, 0));
+    assertEquals(0, rich.getGold());
+
+    Player poor = new Player("Jugador");
+    poor.addGold(2);
+    FakeView view = new FakeView();
+    GameController ko = new GameController(poor, new Board(), mock(Combat.class), view);
+    assertFalse(ko.placeUnit(unit(3), 0, 0));
+    assertEquals(2, poor.getGold());
+    assertEquals(1, view.getMessages().size());
+  }
+
+  /**
+   * Caixa negra
+   * particio invalida: posicio fora del tauler
+   */  @Test
+  void placeUnitInvalidPosition() {
+    Player player = new Player("Jugador");
+    player.addGold(10);
+    FakeView view = new FakeView();
+    GameController controller = new GameController(player, new Board(), mock(Combat.class), view);
+    assertFalse(controller.placeUnit(unit(1), 4, 0));
+    assertEquals(10, player.getGold());
+    assertEquals(1, view.getMessages().size());
   }
 }
