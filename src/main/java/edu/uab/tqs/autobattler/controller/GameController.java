@@ -5,11 +5,17 @@ import edu.uab.tqs.autobattler.model.Combat;
 import edu.uab.tqs.autobattler.model.Player;
 import edu.uab.tqs.autobattler.model.Unit;
 import edu.uab.tqs.autobattler.view.GameView;
+import edu.uab.tqs.autobattler.model.Winner;
 
 /**
  * Controlador: coordina el Model (jugador, tauler, combat) i la Vista.
  */
 public class GameController {
+
+/** Vida que perd el jugador quan perd una ronda. */
+  public static final int LOSS_DAMAGE = 10;
+  /** Or que guanya el jugador quan guanya una ronda. */
+  public static final int WIN_GOLD = 5;
 
   private final Player player;
   private final Board board;
@@ -56,5 +62,20 @@ public class GameController {
     board.place(unit, row, col);
     view.showBoard(board);
     return true;
+  }
+
+  /**
+   * Juga una ronda contras un tauler enemic
+   * 
+   * @param enemyBoard
+   * @return guanyador de la ronda
+   */
+  public Winner playRound(Board enemyBoard) {
+    Winner winner = combat.fight(board, enemyBoard);
+    if (winner == Winner.PLAYER) {
+        player.addGold(WIN_GOLD);
+    }
+    view.showRoundResult(winner, player.getHealth());
+    return winner;
   }
 }
