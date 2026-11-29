@@ -9,6 +9,8 @@ import java.util.ArrayList;
  */
 public class Combat {
 
+  public static final int MAX_TURNS = 30;
+
   private final RandomGenerator random;
 
   /**
@@ -78,29 +80,45 @@ public class Combat {
 
   /**
    * Simulacio d'un combat entre el tauler del jugador i de l'enemic
-   * Versio inicial: nomes ataca el jugador, sempre a la primera unitat enemiga
-   * 
+   * un numero aleatori decideix qui comença; per torns, cada unitat ataca una unitat enemiga a l'atzar. 
+   * acaba quan un bandol es queda sense unitats o a MAX_TURNS (empat).
    * @param playerBoard
    * @param enemyBoard
    * @return guanyador del combat
+   * @throws IllegalArgumentException 
    */
   public Winner fight(Board playerBoard, Board enemyBoard) {
+    if (playerBoard == null || enemyBoard == null) {
+        throw new IllegalArgumentException("Els taulers no poden ser nuls");
+    }
     List<Unit> playerUnits = new ArrayList<>(playerBoard.getAliveUnits());
     List<Unit> enemyUnits = new ArrayList<>(enemyBoard.getAliveUnits());
+    boolean playerTurn = random.nextInt(2) == 0;
+    int turns = 0;
 
-    while (!playerUnits.isEmpty() && !enemyUnits.isEmpty()) {
-        for (Unit attacker : playerUnits) {
-            Unit target = enemyUnits.get(0);
-            target.takeDamage(attacker.getAttack());
+    while (!playerUnits.isEmpty() && !enemyUnits.isEmpty() && turns < MAX_TURNS) {
+        List<Unit> attackers = playerTurn ? playerUnits : enemyUnits;
+        List<Unit> defenders = playerTurn ? enemyUnits : playerUnits;
+        Map<Trait, Integer> traits = countTraits(attackers);
+
+        for (Unit attacker : attackers) {
+            if (defenders.isEmpty()) {
+                break;
+            }
+            Unit target = defenders.get(random.nextInt(defenders.size()));
+            target.takeDamage(computeDamage(attacker, traits.get(attacker.getTrait()), false));
             if (!target.isAlive()) {
-                enemyUnits.remove(target);
+                defenders.remove(target);
             }
         }
+        playerTurn = !playerTurn;
+        turns++;
     }
-    if (enemyUnits.isEmpty()) {
+    if (enemyUnits.isEmpty() && !playerUnits.isEmpty()) {
         return Winner.PLAYER;
+    }   else if (playerUnits.isEmpty() && !enemyUnits.isEmpty()) {
+        return Winner.ENEMY;
     }
-    return Winner.ENEMY;
-
+    return Winner.DRAW;
   }
 }

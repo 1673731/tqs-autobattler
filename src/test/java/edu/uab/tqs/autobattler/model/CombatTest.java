@@ -135,7 +135,7 @@ class CombatTest {
   }
 
   /** Crea un tauler amb unitats a la fila 0 */
-  private static Board boardwith(int... attackHealthPairs) {
+  private static Board boardWith(int... attackHealthPairs) {
     Board board = new Board();
     for (int i = 0; i < attackHealthPairs.length; i+=2) {
       board.place(new Unit ("Unitat", 1, attackHealthPairs[i + 1], attackHealthPairs[i], Trait.GUERRER), 0, i / 2);
@@ -151,8 +151,8 @@ class CombatTest {
    */
   @Test void fightStrongerPlayerWins() {
     Combat combat = new Combat(new FakeRandomGenerator(0));
-    Board player = boardwith(100, 100);
-    Board enemy = boardwith(10, 50);
+    Board player = boardWith(100, 100);
+    Board enemy = boardWith(10, 50);
     assertEquals(Winner.PLAYER, combat.fight(player, enemy));
 
   }
@@ -166,8 +166,8 @@ class CombatTest {
   void fightEnemyStartsAndWin() {
     FakeRandomGenerator random = new FakeRandomGenerator(1, 0);
     Combat combat = new Combat(random);
-    Board player = boardwith(10,50);
-    Board enemy = boardwith(100,100);
+    Board player = boardWith(10,50);
+    Board enemy = boardWith(100,100);
     assertEquals(Winner.ENEMY, combat.fight(player, enemy));
     assertEquals(2, random.getReceivedBounds().get(0));
   }
@@ -182,6 +182,72 @@ class CombatTest {
   void fightEmptyEnemyBoardPlayerWinsWithoutTurns() {
     FakeRandomGenerator random = new FakeRandomGenerator(0);
     Combat combat = new Combat(random);
-    assertEquals(Winner.PLAYER, combat.fight(boardwith(10, 50), new Board()));
+    assertEquals(Winner.PLAYER, combat.fight(boardWith(10, 50), new Board()));
+    assertEquals(1, random.getCallCount());
+  }
+   /**
+   * Path coverage 
+   * cami empat sense unitats: tots dos taulers buits.
+   */
+  @Test
+  void fightBothBoardsEmptyIsDraw() {
+    Combat combat = new Combat(new FakeRandomGenerator(0));
+    assertEquals(Winner.DRAW, combat.fight(new Board(), new Board()));
+  }
+
+  /**
+   * Path coverage / loop testing
+   * cami s'arriba al maxim de torns: unitats amb atac 0
+   * no es poden matar, el bucle extern fa exactament MAX_TURNS iteracions i hi ha empat.
+   * crides al generador: 1 (qui comença) + 1 per torn = MAX_TURNS + 1.
+   * timeout: si el bucle no tingues limit, el test fallaria en lloc de penjar-se.
+   */
+  @Test
+  @Timeout(value = 2, threadMode = Timeout.ThreadMode.SEPARATE_THREAD)
+  void fightReachesMaxTurnsIsDraw() {
+    FakeRandomGenerator random = new FakeRandomGenerator(0);
+    Combat combat = new Combat(random);
+    assertEquals(Winner.DRAW, combat.fight(boardWith(0, 50), boardWith(0, 50)));
+    assertEquals(Combat.MAX_TURNS + 1, random.getCallCount());
+  }
+
+  /**
+   * Path coverage
+   * cami amb break: el jugador te dues unitats; la primera mata l'enemic
+   * i la segona ja no te objectiu (el bucle intern s'atura).
+   */
+  @Test
+  void fightSecondAttackerHasNoTarget() {
+    FakeRandomGenerator random = new FakeRandomGenerator(0);
+    Combat combat = new Combat(random);
+    assertEquals(Winner.PLAYER, combat.fight(boardWith(100, 100, 100, 100), boardWith(10, 50)));
+    assertEquals(2, random.getCallCount());
+  }
+
+  /**
+   * Mock object de Board: el combat nomes necessita getAliveUnits().
+   * es verifica que el combat consulta les unitats vives de tots dos taulers.
+   */
+  @Test
+  void fightUsesAliveUnitsOfBothBoards() {
+    Board player = mock(Board.class);
+    Board enemy = mock(Board.class);
+    when(player.getAliveUnits()).thenReturn(List.of(new Unit("A", 1, 100, 100, Trait.MAG)));
+    when(enemy.getAliveUnits()).thenReturn(List.of(new Unit("B", 1, 50, 10, Trait.MAG)));
+    Combat combat = new Combat(new FakeRandomGenerator(0));
+    assertEquals(Winner.PLAYER, combat.fight(player, enemy));
+    verify(player).getAliveUnits();
+    verify(enemy).getAliveUnits();
+  }
+
+  /**
+   * Caixa negra
+   * particions invalides: taulers null.
+   */
+  @Test
+  void fightNullBoardsThrow() {
+    Combat combat = new Combat(new FakeRandomGenerator(0));
+    assertThrows(IllegalArgumentException.class, () -> combat.fight(null, new Board()));
+    assertThrows(IllegalArgumentException.class, () -> combat.fight(new Board(), null));
   }
 }
