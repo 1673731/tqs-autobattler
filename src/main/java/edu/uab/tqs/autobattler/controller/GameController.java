@@ -74,8 +74,15 @@ public class GameController {
     Winner winner = combat.fight(board, enemyBoard);
     if (winner == Winner.PLAYER) {
         player.addGold(WIN_GOLD);
+    } else if (winner == Winner.ENEMY) {
+        player.takeDamage(LOSS_DAMAGE);
     }
+    player.addGold(player.calculateInterest());
+    player.addXp(2);
     view.showRoundResult(winner, player.getHealth());
+    if (player.isEliminated()) {
+        view.showGameOver();
+    }
     return winner;
   }
 }
