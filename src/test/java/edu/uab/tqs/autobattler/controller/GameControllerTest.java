@@ -17,8 +17,6 @@ import edu.uab.tqs.autobattler.model.Trait;
 import edu.uab.tqs.autobattler.model.Unit;
 import edu.uab.tqs.autobattler.model.Winner;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.TestTemplate;
-
 /**
  * Tests del controlador. La Vista es substitueix per FakeView (mock fet a ma)
  * i el Combat per un mock de Mockito, per controlar el resultat de cada ronda.
@@ -123,7 +121,21 @@ class GameControllerTest {
     assertEquals(Winner.PLAYER, view.getLastWinner());
     assertEquals(100, view.getLastHealth());
   }
-
+  /**
+   * Particio el enemic guanya
+   */
+  @Test void playRoundEnemyWins() {
+    Player player = new Player("Jugador");
+    Board board = new Board();
+    Board enemy = new Board();
+    Combat combat = mock(Combat.class);
+    when(combat.fight(board, enemy)).thenReturn(Winner.ENEMY);
+    GameController controller = new GameController(player, board, combat, new FakeView());
+    assertEquals(Winner.ENEMY, controller.playRound(enemy));
+    assertEquals(100 - GameController.LOSS_DAMAGE, player.getHealth());
+    assertEquals(0, player.getGold());
+    verify(combat).fight(board, enemy);
+  }
   /**
    * Particio empat
    * no hi ha or extra ni perdua de vida

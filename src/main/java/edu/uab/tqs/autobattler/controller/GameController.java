@@ -79,10 +79,32 @@ public class GameController {
     }
     player.addGold(player.calculateInterest());
     player.addXp(2);
+    restoreUnits();
     view.showRoundResult(winner, player.getHealth());
     if (player.isEliminated()) {
         view.showGameOver();
     }
     return winner;
+  }
+
+  /** Recupera vida de totes les unitats del tauler */
+  private void restoreUnits() {
+    for (int row = 0; row < Board.ROWS; row++) {
+        for (int col = 0; col < Board.COLS; col++) {
+            Unit unit = board.getUnitAt(row, col);
+            if (unit != null) {
+                unit.restoreHealth();
+            }
+        }
+    }
+  }
+
+  /**
+   * Indica si la partida ha acabat
+   * 
+   * @return true si s'ha acabat
+   */
+  public boolean isGameOver() {
+    return player.isEliminated();
   }
 }
